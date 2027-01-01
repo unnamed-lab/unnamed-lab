@@ -4,7 +4,7 @@ I build software across the stack, from the screen someone uses to the systems t
 
 [![Website](https://img.shields.io/badge/Website-unnamedcodes.space-0F172A?style=flat-square)](https://www.unnamedcodes.space)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Let's_connect-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mradebayo2018)
-[![X](https://img.shields.io/badge/X-@unnamedcodes-111827?style=flat-square&logo=x&logoColor=white)](https://twitter.com/unnamedcodes)
+[![X profile](https://img.shields.io/badge/-@unnamedcodes-111827?style=flat-square&logo=x&logoColor=white)](https://twitter.com/unnamedcodes)
 ![GitHub followers](https://img.shields.io/github/followers/unnamed-lab?style=flat-square&label=Followers)
 
 ## A few things I've built
@@ -13,6 +13,12 @@ I build software across the stack, from the screen someone uses to the systems t
 - **[SolGuard](https://github.com/unnamed-lab/solguard)** — I built this to explore a practical question: what does it take to get a Solana transaction to land? It watches network conditions, targets Jito leader windows, adjusts tips, and tracks confirmations and retries.
 - **[Cowrie](https://github.com/unnamed-lab/cowrie)** · [Demo](https://cowrie-treasury.vercel.app) — A confidential-accounting core for savings circles, payroll, and crowdfunding. The idea is to let these tools do their job without exposing each person's amount.
 - **[Loan Eligibility Prediction System](https://github.com/unnamed-lab/loan-eligibilty-system)** — A loan-decision project that makes room for an explanation, not just a prediction. It combines Python training, Rust inference, a NestJS API, SHAP, and a Next.js interface.
+
+## GitHub activity
+
+![GitHub commits and merged pull requests](https://github-stats-extended.vercel.app/api?username=unnamed-lab&show_icons=true&include_all_commits=true&show=prs_merged&hide_border=true)
+
+![GitHub contributions, current streak, and longest streak](https://github-readme-streak-stats-eight.vercel.app/?user=unnamed-lab&hide_border=true)
 
 ## The tools I reach for
 
