@@ -39,6 +39,9 @@ def make_portrait() -> Image.Image:
     mask = source_mask.resize((size, size), Image.Resampling.LANCZOS)
     canvas_mask = Image.new("L", canvas.size)
     canvas_mask.paste(mask, (offset_x, offset_y))
+    silhouette = Image.new("RGBA", canvas.size, "#071321")
+    silhouette.putalpha(canvas_mask)
+    canvas.alpha_composite(silhouette)
     ghost = Image.new("RGBA", canvas.size)
     ghost.paste(photo, (offset_x, offset_y))
     ghost.putalpha(canvas_mask.point(lambda value: round(value * 0.62)))
@@ -77,9 +80,7 @@ def make_portrait() -> Image.Image:
             )
             draw.text((x, y), char, font=glyph_font, fill=color)
 
-    backdrop = Image.new("RGBA", canvas.size, "#071321")
-    backdrop.alpha_composite(canvas)
-    backdrop.convert("RGB").save(ASSETS / "portrait-calligram.png", optimize=True)
+    canvas.save(ASSETS / "portrait-calligram.png", optimize=True)
     return canvas
 
 
