@@ -1,31 +1,28 @@
-# Hey, I'm Adebayo.
+# Hi, I'm Adebayo.
 
-![A typographic portrait of Adebayo Anuoluwa Success, made from the names of his projects and tools](assets/portrait-calligram.png)
+I build software across the stack, from the screen someone uses to the systems that make it work. I'm based in Nigeria, and lately I've been spending a lot of time on payments, privacy, and making complex technology feel straightforward.
 
-I'm Adebayo Anuoluwa Success, a developer in Nigeria. I like making software that feels simple to use, even when there's a lot happening underneath. Lately that has meant working on Solana transactions, private finance, and the occasional machine-learning project.
+[![Website](https://img.shields.io/badge/Website-unnamedcodes.space-0F172A?style=flat-square)](https://www.unnamedcodes.space)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Let's_connect-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mradebayo2018)
+[![X](https://img.shields.io/badge/X-@unnamedcodes-111827?style=flat-square&logo=x&logoColor=white)](https://twitter.com/unnamedcodes)
+![GitHub followers](https://img.shields.io/github/followers/unnamed-lab?style=flat-square&label=Followers)
 
-This portrait is made from the words that keep showing up in my work. Here are a few of the things behind them.
+## A few things I've built
 
-## Things I've built
+- **[Tabs](https://github.com/unnamed-lab/tabs)** · [Live site](https://tabs-er.vercel.app) — A running tab for two people. It tracks their balance on Solana Ephemeral Rollups and settles on the base layer when they close the tab. The project spans an Anchor program, TypeScript SDK, mobile app, and merchant dashboard.
+- **[SolGuard](https://github.com/unnamed-lab/solguard)** — I built this to explore a practical question: what does it take to get a Solana transaction to land? It watches network conditions, targets Jito leader windows, adjusts tips, and tracks confirmations and retries.
+- **[Cowrie](https://github.com/unnamed-lab/cowrie)** · [Demo](https://cowrie-treasury.vercel.app) — A confidential-accounting core for savings circles, payroll, and crowdfunding. The idea is to let these tools do their job without exposing each person's amount.
+- **[Loan Eligibility Prediction System](https://github.com/unnamed-lab/loan-eligibilty-system)** — A loan-decision project that makes room for an explanation, not just a prediction. It combines Python training, Rust inference, a NestJS API, SHAP, and a Next.js interface.
 
-**[Tabs](https://github.com/unnamed-lab/tabs)** · [Try the site](https://tabs-er.vercel.app)
+## The tools I reach for
 
-A running tab for two people. It tracks a balance on Solana Ephemeral Rollups and settles on the base layer when the tab closes. I worked across the Anchor program, TypeScript SDK, mobile app, and merchant dashboard.
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Rust](https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Solana](https://img.shields.io/badge/Solana-111827?style=flat-square&logo=solana&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 
-**[SolGuard](https://github.com/unnamed-lab/solguard)**
-
-I wanted to understand what makes a Solana transaction actually land. SolGuard watches network conditions, aims for Jito leader windows, adjusts tips, and keeps track of confirmations and retries.
-
-**[Cowrie](https://github.com/unnamed-lab/cowrie)** · [See the demo](https://cowrie-treasury.vercel.app)
-
-An experiment in making everyday money tools more private. The same confidential-accounting core supports savings circles, payroll, and crowdfunding while keeping individual amounts encrypted.
-
-**[Loan Eligibility Prediction System](https://github.com/unnamed-lab/loan-eligibilty-system)**
-
-A loan-decision project where the explanation matters as much as the prediction. It brings together Python training, Rust inference, a NestJS API, SHAP explanations, and a Next.js interface.
-
-## What I work with
-
-TypeScript, React, Next.js, Node.js, Rust, Python, Solidity, Solana, and PostgreSQL. I care about the whole path from the first screen to the system behind it.
-
-If you'd like to build together, talk about a role, or ask about one of these projects, [message me on LinkedIn](https://www.linkedin.com/in/mradebayo2018). You can also find me on [my site](https://www.unnamedcodes.space) or [X](https://twitter.com/unnamedcodes).
+If you're hiring, building something together, or curious about a project, [say hello on LinkedIn](https://www.linkedin.com/in/mradebayo2018). I'm always happy to talk through the work.
