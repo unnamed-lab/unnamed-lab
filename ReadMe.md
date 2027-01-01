@@ -1,33 +1,31 @@
-# Adebayo Anuoluwa Success
+# Hey, I'm Adebayo.
 
-[![Typographic portrait of Adebayo, composed of words from his projects](assets/profile-hero.png)](assets/portrait-calligram.png)
+![A typographic portrait of Adebayo Anuoluwa Success, made from the names of his projects and tools](assets/portrait-calligram.png)
 
-I build products and the systems behind them. My work moves between full-stack applications, on-chain infrastructure, and private financial tools — from a mobile tab that settles on Solana to a treasury that keeps individual amounts confidential.
+I'm Adebayo Anuoluwa Success, a developer in Nigeria. I like making software that feels simple to use, even when there's a lot happening underneath. Lately that has meant working on Solana transactions, private finance, and the occasional machine-learning project.
 
-[Website](https://www.unnamedcodes.space) · [LinkedIn](https://www.linkedin.com/in/mradebayo2018) · [X](https://twitter.com/unnamedcodes)
+This portrait is made from the words that keep showing up in my work. Here are a few of the things behind them.
 
-![Three signal paths moving across a line](assets/signal.svg)
+## Things I've built
 
-## Selected work
+**[Tabs](https://github.com/unnamed-lab/tabs)** · [Try the site](https://tabs-er.vercel.app)
 
-### [Tabs](https://github.com/unnamed-lab/tabs) · [Explore the site](https://tabs-er.vercel.app)
+A running tab for two people. It tracks a balance on Solana Ephemeral Rollups and settles on the base layer when the tab closes. I worked across the Anchor program, TypeScript SDK, mobile app, and merchant dashboard.
 
-A live money tab for two people: track a running balance on Solana Ephemeral Rollups, then settle once on the base layer. Built across an Anchor program, TypeScript SDK, mobile app, and merchant dashboard.
+**[SolGuard](https://github.com/unnamed-lab/solguard)**
 
-### [SolGuard](https://github.com/unnamed-lab/solguard)
+I wanted to understand what makes a Solana transaction actually land. SolGuard watches network conditions, aims for Jito leader windows, adjusts tips, and keeps track of confirmations and retries.
 
-A transaction-submission stack for Solana. It watches network conditions, targets Jito leader windows, adjusts tips from live data, tracks confirmation, and records retry decisions.
+**[Cowrie](https://github.com/unnamed-lab/cowrie)** · [See the demo](https://cowrie-treasury.vercel.app)
 
-### [Cowrie](https://github.com/unnamed-lab/cowrie) · [Explore the demo](https://cowrie-treasury.vercel.app)
+An experiment in making everyday money tools more private. The same confidential-accounting core supports savings circles, payroll, and crowdfunding while keeping individual amounts encrypted.
 
-One confidential-accounting core for savings circles, payroll, and crowdfunding. Individual amounts remain encrypted while the contracts compute on them.
+**[Loan Eligibility Prediction System](https://github.com/unnamed-lab/loan-eligibilty-system)**
 
-### [Loan Eligibility Prediction System](https://github.com/unnamed-lab/loan-eligibilty-system)
+A loan-decision project where the explanation matters as much as the prediction. It brings together Python training, Rust inference, a NestJS API, SHAP explanations, and a Next.js interface.
 
-An explainable decision system combining Python model training, Rust inference, a NestJS API, SHAP explanations, and a Next.js client.
+## What I work with
 
-## Tools I reach for
+TypeScript, React, Next.js, Node.js, Rust, Python, Solidity, Solana, and PostgreSQL. I care about the whole path from the first screen to the system behind it.
 
-TypeScript · React · Next.js · Node.js · Rust · Python · Solidity · Solana · PostgreSQL
-
-I’m based in Nigeria. If you’re hiring, building something together, or looking through the projects, [get in touch on LinkedIn](https://www.linkedin.com/in/mradebayo2018).
+If you'd like to build together, talk about a role, or ask about one of these projects, [message me on LinkedIn](https://www.linkedin.com/in/mradebayo2018). You can also find me on [my site](https://www.unnamedcodes.space) or [X](https://twitter.com/unnamedcodes).

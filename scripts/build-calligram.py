@@ -1,6 +1,7 @@
-"""Rebuild the GitHub profile portrait from the public headshot in assets/."""
+"""Render a type-built portrait from the user's headshot for the GitHub README."""
 
 from pathlib import Path
+
 from PIL import Image, ImageDraw, ImageEnhance, ImageFont, ImageOps
 
 
@@ -8,38 +9,19 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 SOURCE = ASSETS / "headshot-source.png"
 WORDS = (
-    "ADEBAYO ANUOLUWA SUCCESS  UNNAMED LAB  TABS  SOLGUARD  COWRIE  "
-    "TYPESCRIPT  RUST  PYTHON  SOLANA  BUILD SYSTEMS  PRIVATE MONEY  "
-    "FULL STACK  EXPLAINABLE SOFTWARE  "
+    "ADEBAYO ANUOLUWA SUCCESS  TABS  SOLGUARD  COWRIE  "
+    "BUILDING SOFTWARE  TYPESCRIPT  RUST  PYTHON  SOLANA  "
+    "PRIVATE BY DESIGN  FULL STACK  "
 )
-
-
-def font(name: str, size: int) -> ImageFont.FreeTypeFont:
-    candidates = {
-        "mono": [
-            Path("C:/Windows/Fonts/consola.ttf"),
-            Path("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"),
-            Path("/System/Library/Fonts/Menlo.ttc"),
-        ],
-        "display": [
-            Path("C:/Windows/Fonts/segoeuib.ttf"),
-            Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
-            Path("/System/Library/Fonts/Supplemental/Arial Bold.ttf"),
-        ],
-    }
-    for path in candidates[name]:
-        if path.exists():
-            return ImageFont.truetype(str(path), size)
-    raise FileNotFoundError(f"No suitable {name} font found")
 
 
 def make_portrait() -> Image.Image:
     source = Image.open(SOURCE).convert("RGB")
     if source.size != (460, 460):
-        raise ValueError("Expected the 460x460 GitHub avatar used for the portrait mask")
+        raise ValueError("Expected the 460x460 headshot used for the portrait")
 
-    mask = Image.new("L", source.size)
-    ImageDraw.Draw(mask).polygon(
+    source_mask = Image.new("L", source.size)
+    ImageDraw.Draw(source_mask).polygon(
         [
             (91, 460), (88, 426), (110, 390), (145, 370), (162, 345),
             (139, 306), (128, 266), (120, 226), (127, 183), (133, 137),
@@ -50,74 +32,56 @@ def make_portrait() -> Image.Image:
         fill=255,
     )
 
-    scale = 2
-    portrait = Image.new("RGBA", (920, 920), (0, 0, 0, 0))
-    ghost = source.resize((920, 920), Image.Resampling.LANCZOS).convert("RGBA")
-    ghost.putalpha(mask.resize((920, 920), Image.Resampling.NEAREST).point(lambda value: 88 if value else 0))
-    portrait.alpha_composite(ghost)
-    draw = ImageDraw.Draw(portrait)
-    face_font = font("mono", 11)
-    tones = ImageOps.autocontrast(ImageEnhance.Contrast(source.convert("L")).enhance(1.35))
-    text = WORDS * 90
+    canvas = Image.new("RGBA", (1000, 1000))
+    scale, offset_x, offset_y = 2.45, -120, -120
+    size = round(460 * scale)
+    photo = source.resize((size, size), Image.Resampling.LANCZOS)
+    mask = source_mask.resize((size, size), Image.Resampling.LANCZOS)
+    canvas_mask = Image.new("L", canvas.size)
+    canvas_mask.paste(mask, (offset_x, offset_y))
+    ghost = Image.new("RGBA", canvas.size)
+    ghost.paste(photo, (offset_x, offset_y))
+    ghost.putalpha(canvas_mask.point(lambda value: round(value * 0.62)))
+    canvas.alpha_composite(ghost)
+
+    font_candidates = [
+        Path("C:/Windows/Fonts/consola.ttf"),
+        Path("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"),
+        Path("/System/Library/Fonts/Menlo.ttc"),
+    ]
+    font_path = next((path for path in font_candidates if path.exists()), None)
+    if font_path is None:
+        raise FileNotFoundError("A monospace font is needed to render the portrait")
+    glyph_font = ImageFont.truetype(str(font_path), 15)
+    draw = ImageDraw.Draw(canvas)
+    tones = ImageOps.autocontrast(ImageEnhance.Contrast(source).enhance(1.15))
+    text = WORDS * 120
     index = 0
 
-    for y in range(0, 920, 10):
-        x = 0
-        while x < 920:
-            char = text[index]
+    for y in range(0, 1000, 14):
+        for x in range(0, 1000, 10):
+            char = text[index % len(text)]
             index += 1
-            advance = draw.textlength(char, font=face_font)
-            sample_x = min(459, max(0, round((x + advance / 2) / scale)))
-            sample_y = min(459, max(0, round((y + 5) / scale)))
-            if mask.getpixel((sample_x, sample_y)):
-                luminance = tones.getpixel((sample_x, sample_y))
-                amount = min(1.0, max(0.0, luminance / 225))
-                color = (
-                    int(54 + 191 * amount),
-                    int(91 + 143 * amount),
-                    int(137 + 92 * amount),
-                    255,
-                )
-                draw.text((x, y), char, font=face_font, fill=color)
-            x += max(advance, 4)
+            src_x = round((x + 5 - offset_x) / scale)
+            src_y = round((y + 7 - offset_y) / scale)
+            if not (0 <= src_x < 460 and 0 <= src_y < 460):
+                continue
+            if source_mask.getpixel((src_x, src_y)) == 0 or char == " ":
+                continue
+            red, green, blue = tones.getpixel((src_x, src_y))
+            color = (
+                min(255, round(red * 0.86 + 42)),
+                min(255, round(green * 0.88 + 56)),
+                min(255, round(blue * 0.98 + 70)),
+                255,
+            )
+            draw.text((x, y), char, font=glyph_font, fill=color)
 
-    # A few traced highlights preserve the glasses and expression at README size.
-    def trace(points: list[tuple[int, int]], color: str, width: int = 3) -> None:
-        draw.line([(x * scale, y * scale) for x, y in points], fill=color, width=width, joint="curve")
-
-    trace([(152, 218), (165, 219), (172, 223), (216, 227), (227, 234)], "#c4c9ab")
-    trace([(227, 234), (239, 230), (285, 230), (301, 233)], "#c4c9ab")
-    trace([(165, 222), (165, 246), (174, 262), (193, 271), (212, 267), (224, 253)], "#93a9af", 2)
-    trace([(237, 236), (239, 255), (255, 267), (278, 269), (293, 253)], "#93a9af", 2)
-    trace([(214, 324), (232, 331), (251, 330), (268, 322)], "#9baeb3", 2)
-
-    preview = Image.new("RGBA", portrait.size, "#0b1626")
-    preview.alpha_composite(portrait)
-    preview.convert("RGB").save(ASSETS / "portrait-calligram.png", optimize=True)
-    return portrait
-
-
-def make_hero(portrait: Image.Image) -> None:
-    hero = Image.new("RGB", (1200, 460), "#0b1626")
-    draw = ImageDraw.Draw(hero)
-    mono = font("mono", 17)
-    display = font("display", 63)
-    label = font("mono", 20)
-
-    draw.rectangle((24, 24, 1175, 435), outline="#30465f", width=2)
-    draw.line((52, 95, 662, 95), fill="#30465f", width=2)
-    draw.text((52, 56), "UNNAMED / LAB", font=mono, fill="#81d8e5")
-    draw.text((52, 129), "Adebayo", font=display, fill="#eef3f6")
-    draw.text((52, 208), "Anuoluwa Success", font=display, fill="#eef3f6")
-    draw.text((55, 318), "Products  /  infrastructure  /  privacy", font=label, fill="#a9c1d5")
-    draw.line((55, 380, 663, 380), fill="#30465f", width=2)
-    draw.ellipse((55, 397, 65, 407), fill="#81d8e5")
-    draw.text((78, 391), "FULL-STACK DEVELOPER · NIGERIA", font=mono, fill="#a9c1d5")
-
-    figure = portrait.resize((460, 460), Image.Resampling.LANCZOS)
-    hero.paste(figure, (710, 0), figure)
-    hero.save(ASSETS / "profile-hero.png", optimize=True)
+    backdrop = Image.new("RGBA", canvas.size, "#071321")
+    backdrop.alpha_composite(canvas)
+    backdrop.convert("RGB").save(ASSETS / "portrait-calligram.png", optimize=True)
+    return canvas
 
 
 if __name__ == "__main__":
-    make_hero(make_portrait())
+    make_portrait()
