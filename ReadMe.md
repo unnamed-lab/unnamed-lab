@@ -1,69 +1,33 @@
-# Hi there, I'm Adebayo Anuoluwa Success! 👋
+# Adebayo Anuoluwa Success
 
-## About Me
+[![Typographic portrait of Adebayo, composed of words from his projects](assets/profile-hero.png)](assets/portrait-calligram.png)
 
-I am on a mission to become a proficient Software Engineer and a skilled Full-stack Developer. With a passion for turning ideas into reality through code, I'm dedicated to continuous learning and growth in technology.
+I build products and the systems behind them. My work moves between full-stack applications, on-chain infrastructure, and private financial tools — from a mobile tab that settles on Solana to a treasury that keeps individual amounts confidential.
 
-- **Name:** Anuoluwa S. Adebayo
-- **Nickname:** Unnamed
-- **Twitter:** [@unnamedcodes](https://twitter.com/unnamedcodes)
+[Website](https://www.unnamedcodes.space) · [LinkedIn](https://www.linkedin.com/in/mradebayo2018) · [X](https://twitter.com/unnamedcodes)
 
+![Three signal paths moving across a line](assets/signal.svg)
 
-## Goals and Aspirations
+## Selected work
 
-My ultimate aim is to contribute meaningfully to the tech world as a Software Engineer and Full-stack Developer. By leveraging my passion, creativity, and dedication, I'm committed to:
+### [Tabs](https://github.com/unnamed-lab/tabs) · [Explore the site](https://tabs-er.vercel.app)
 
-- Creating innovative and user-friendly applications.
-- Collaborating with fellow developers to tackle complex challenges.
-- Expanding my knowledge in various programming languages, frameworks, and technologies.
+A live money tab for two people: track a running balance on Solana Ephemeral Rollups, then settle once on the base layer. Built across an Anchor program, TypeScript SDK, mobile app, and merchant dashboard.
 
-## Tech Stack
-I'm a passionate developer who loves building web applications and exploring new technologies. My projects often involve a mix of frontend and backend technologies. Here's a glimpse of my tech stack:
+### [SolGuard](https://github.com/unnamed-lab/solguard)
 
-### Frontend
-- **JavaScript** and **TypeScript**: My go-to languages for creating interactive web experiences.
-- **React** and **Next.js**: I build responsive and dynamic UIs with these powerful frameworks.
-- **Web3.js**: Exploring the world of decentralized applications (dApps) using Ethereum.
-- **Tailwind CSS** and **SASS**: Crafting beautiful designs with efficient styling.
-- **OAuth** and **JWT**: Ensuring secure authentication and authorization.
+A transaction-submission stack for Solana. It watches network conditions, targets Jito leader windows, adjusts tips from live data, tracks confirmation, and records retry decisions.
 
-### Backend
-- **Node.js**: My server-side language of choice.
-- **Restful API** and **GraphQL**: Building APIs that power seamless communication between frontend and backend.
-- **Solidity**: Dabbling in smart contract development for blockchain applications.
-- **MongoDB**: Storing data efficiently and flexibly.
+### [Cowrie](https://github.com/unnamed-lab/cowrie) · [Explore the demo](https://cowrie-treasury.vercel.app)
 
-## GitHub Stats
+One confidential-accounting core for savings circles, payroll, and crowdfunding. Individual amounts remain encrypted while the contracts compute on them.
 
-<div align="center">
-<a href="https://github-readme-stats.vercel.app/api?username=unnamed-lab&show_icons=true&theme=tokyonight"><img align="center" width="80%" src="https://github-readme-stats.vercel.app/api?username=unnamed-lab&show_icons=true&theme=tokyonight" /></a>
-</div>
+### [Loan Eligibility Prediction System](https://github.com/unnamed-lab/loan-eligibilty-system)
 
-<br/>
+An explainable decision system combining Python model training, Rust inference, a NestJS API, SHAP explanations, and a Next.js client.
 
-<div align="center">
-<a href="https://github.com/unnamed-lab/github-readme-stats"><img align="center" width="80%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=unnamed-lab&layout=compact&theme=buefy&hide_border=true" /></a>
-</div>
+## Tools I reach for
 
-<br/>
-<div align="center">
-  <img src="http://github-readme-streak-stats.herokuapp.com?user=unnamed-lab&theme=vision-friendly-dark&background=000000&border=FDFFFE" width="80%" alt="GitHub Streak">
-</div>
+TypeScript · React · Next.js · Node.js · Rust · Python · Solidity · Solana · PostgreSQL
 
-<br />
-<div align="center">
-  <a href="https://gitroll.io/profile/uA7XhMz57ZKTJW1q9ud48LNsnACF2" target="_blank"><img src="https://gitroll.io/api/badges/profiles/v1/uA7XhMz57ZKTJW1q9ud48LNsnACF2" width="80% alt="GitRoll Profile Badge"/></a>
-</div>
-
-<div align="center">
- <img src="https://komarev.com/ghpvc/?username=unnamed-lab&style=flat-square&color=blue" alt="Unnamed"  height="30em" display="block">
-</div>
-
-### 📱 Connect with me:
-
-[![Linkedin Badge](https://img.shields.io/badge/-LinkedIn-blue?style=flat&logo=Linkedin&logoColor=white)](https://www.linkedin.com/in/mradebayo2018)
-[![WhatsApp Badge](https://img.shields.io/badge/-WhatsApp-success?style=flat&logo=WhatsApp&logoColor=white)](https://api.whatsapp.com/send?phone=2347034268709)
-[![Twitter Badge](https://img.shields.io/badge/-Twitter-blue?style=flat&logo=Twitter&logoColor=white)](https://twitter.com/unnamedcodes)
-
-Let's connect and collaborate! Feel free to explore my repositories and reach out. 🚀
-
+I’m based in Nigeria. If you’re hiring, building something together, or looking through the projects, [get in touch on LinkedIn](https://www.linkedin.com/in/mradebayo2018).
